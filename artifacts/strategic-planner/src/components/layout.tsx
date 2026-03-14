@@ -39,7 +39,7 @@ export function Layout({ children, companyId }: LayoutProps) {
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-display font-bold">
               SP
             </div>
-            <h1 className="font-display font-bold text-xl text-foreground tracking-tight">Strategic Planner</h1>
+            <h1 className="font-display font-bold text-xl text-foreground tracking-tight">Analiticca PE</h1>
           </div>
         </header>
         <main className="flex-1 max-w-7xl w-full mx-auto p-6 md:p-8">
@@ -115,8 +115,8 @@ export function Layout({ children, companyId }: LayoutProps) {
                 <span className="text-xs font-bold text-white">SP</span>
              </div>
              <div>
-                <p className="text-xs font-medium text-white">Strategic Planner</p>
-                <p className="text-[10px] text-sidebar-foreground/60">Consultoria V1.0</p>
+                <p className="text-xs font-medium text-white">Analiticca PE</p>
+                <p className="text-[10px] text-sidebar-foreground/60">Analiticca V1.0</p>
              </div>
           </div>
         </div>
