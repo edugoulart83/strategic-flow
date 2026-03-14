@@ -1,22 +1,45 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Strategic Planner API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: companies
+    description: Company management
+  - name: mission-vision-values
+    description: Mission, Vision and Values
+  - name: swot
+    description: SWOT Analysis
+  - name: strategies
+    description: Strategic suggestions (FO, FA, DO, DA)
+  - name: objectives
+    description: Strategic objectives by area
+  - name: kpis
+    description: KPI management
+  - name: kpi-library
+    description: KPI library by sector
+  - name: okrs
+    description: OKR management
+  - name: action-plans
+    description: Action plans (5W2H)
+  - name: pdca
+    description: PDCA cycles
+  - name: dashboard
+    description: Dashboard data
+  - name: reports
+    description: Report generation
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +47,969 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /companies:
+    get:
+      operationId: listCompanies
+      tags: [companies]
+      summary: List all companies
+      responses:
+        "200":
+          description: List of companies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Company"
+    post:
+      operationId: createCompany
+      tags: [companies]
+      summary: Create a company
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCompanyBody"
+      responses:
+        "201":
+          description: Created company
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Company"
+
+  /companies/{id}:
+    get:
+      operationId: getCompany
+      tags: [companies]
+      summary: Get a company
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Company details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Company"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateCompany
+      tags: [companies]
+      summary: Update a company
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCompanyBody"
+      responses:
+        "200":
+          description: Updated company
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Company"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteCompany
+      tags: [companies]
+      summary: Delete a company
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /companies/{companyId}/mission-vision-values:
+    get:
+      operationId: getMissionVisionValues
+      tags: [mission-vision-values]
+      summary: Get mission, vision and values
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Mission, vision and values
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MissionVisionValues"
+    put:
+      operationId: upsertMissionVisionValues
+      tags: [mission-vision-values]
+      summary: Upsert mission, vision and values
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpsertMissionVisionValuesBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MissionVisionValues"
+
+  /companies/{companyId}/swot:
+    get:
+      operationId: getSwot
+      tags: [swot]
+      summary: Get SWOT analysis
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: SWOT items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SwotItem"
+    post:
+      operationId: createSwotItem
+      tags: [swot]
+      summary: Create a SWOT item
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSwotItemBody"
+      responses:
+        "201":
+          description: Created SWOT item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SwotItem"
+
+  /companies/{companyId}/swot/{id}:
+    patch:
+      operationId: updateSwotItem
+      tags: [swot]
+      summary: Update a SWOT item
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSwotItemBody"
+      responses:
+        "200":
+          description: Updated SWOT item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SwotItem"
+    delete:
+      operationId: deleteSwotItem
+      tags: [swot]
+      summary: Delete a SWOT item
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /companies/{companyId}/strategies:
+    get:
+      operationId: getStrategies
+      tags: [strategies]
+      summary: Get strategic suggestions (FO, FA, DO, DA)
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Strategies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Strategy"
+    post:
+      operationId: generateStrategies
+      tags: [strategies]
+      summary: Generate strategies from SWOT
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Generated strategies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Strategy"
+
+  /companies/{companyId}/strategies/{id}:
+    patch:
+      operationId: updateStrategy
+      tags: [strategies]
+      summary: Update a strategy
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateStrategyBody"
+      responses:
+        "200":
+          description: Updated strategy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Strategy"
+    delete:
+      operationId: deleteStrategy
+      tags: [strategies]
+      summary: Delete a strategy
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /companies/{companyId}/objectives:
+    get:
+      operationId: listObjectives
+      tags: [objectives]
+      summary: List strategic objectives
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: query
+          name: area
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Objectives list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Objective"
+    post:
+      operationId: createObjective
+      tags: [objectives]
+      summary: Create strategic objective
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateObjectiveBody"
+      responses:
+        "201":
+          description: Created objective
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Objective"
+
+  /companies/{companyId}/objectives/{id}:
+    patch:
+      operationId: updateObjective
+      tags: [objectives]
+      summary: Update strategic objective
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateObjectiveBody"
+      responses:
+        "200":
+          description: Updated objective
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Objective"
+    delete:
+      operationId: deleteObjective
+      tags: [objectives]
+      summary: Delete objective
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /companies/{companyId}/kpis:
+    get:
+      operationId: listKpis
+      tags: [kpis]
+      summary: List KPIs
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: KPIs list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Kpi"
+    post:
+      operationId: createKpi
+      tags: [kpis]
+      summary: Create KPI
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateKpiBody"
+      responses:
+        "201":
+          description: Created KPI
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Kpi"
+
+  /companies/{companyId}/kpis/{id}:
+    patch:
+      operationId: updateKpi
+      tags: [kpis]
+      summary: Update KPI
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateKpiBody"
+      responses:
+        "200":
+          description: Updated KPI
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Kpi"
+    delete:
+      operationId: deleteKpi
+      tags: [kpis]
+      summary: Delete KPI
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /kpi-library:
+    get:
+      operationId: listKpiLibrary
+      tags: [kpi-library]
+      summary: List KPI library entries
+      parameters:
+        - in: query
+          name: sector
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: area
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: KPI library entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/KpiLibraryItem"
+
+  /companies/{companyId}/okrs:
+    get:
+      operationId: listOkrs
+      tags: [okrs]
+      summary: List OKRs
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OKRs list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Okr"
+    post:
+      operationId: createOkr
+      tags: [okrs]
+      summary: Create OKR
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOkrBody"
+      responses:
+        "201":
+          description: Created OKR
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Okr"
+
+  /companies/{companyId}/okrs/{id}:
+    patch:
+      operationId: updateOkr
+      tags: [okrs]
+      summary: Update OKR
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOkrBody"
+      responses:
+        "200":
+          description: Updated OKR
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Okr"
+    delete:
+      operationId: deleteOkr
+      tags: [okrs]
+      summary: Delete OKR
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /companies/{companyId}/okrs/{okrId}/key-results:
+    get:
+      operationId: listKeyResults
+      tags: [okrs]
+      summary: List key results for an OKR
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: okrId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Key results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/KeyResult"
+    post:
+      operationId: createKeyResult
+      tags: [okrs]
+      summary: Create key result
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: okrId
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateKeyResultBody"
+      responses:
+        "201":
+          description: Created key result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KeyResult"
+
+  /companies/{companyId}/okrs/{okrId}/key-results/{id}:
+    patch:
+      operationId: updateKeyResult
+      tags: [okrs]
+      summary: Update key result
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: okrId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateKeyResultBody"
+      responses:
+        "200":
+          description: Updated key result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KeyResult"
+    delete:
+      operationId: deleteKeyResult
+      tags: [okrs]
+      summary: Delete key result
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: okrId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /companies/{companyId}/action-plans:
+    get:
+      operationId: listActionPlans
+      tags: [action-plans]
+      summary: List action plans (5W2H)
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Action plans
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActionPlan"
+    post:
+      operationId: createActionPlan
+      tags: [action-plans]
+      summary: Create action plan (5W2H)
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateActionPlanBody"
+      responses:
+        "201":
+          description: Created action plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionPlan"
+
+  /companies/{companyId}/action-plans/{id}:
+    patch:
+      operationId: updateActionPlan
+      tags: [action-plans]
+      summary: Update action plan
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateActionPlanBody"
+      responses:
+        "200":
+          description: Updated action plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionPlan"
+    delete:
+      operationId: deleteActionPlan
+      tags: [action-plans]
+      summary: Delete action plan
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /companies/{companyId}/pdca:
+    get:
+      operationId: listPdca
+      tags: [pdca]
+      summary: List PDCA cycles
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: PDCA cycles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PdcaCycle"
+    post:
+      operationId: createPdca
+      tags: [pdca]
+      summary: Create PDCA cycle
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePdcaBody"
+      responses:
+        "201":
+          description: Created PDCA cycle
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PdcaCycle"
+
+  /companies/{companyId}/pdca/{id}:
+    patch:
+      operationId: updatePdca
+      tags: [pdca]
+      summary: Update PDCA cycle
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePdcaBody"
+      responses:
+        "200":
+          description: Updated PDCA cycle
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PdcaCycle"
+    delete:
+      operationId: deletePdca
+      tags: [pdca]
+      summary: Delete PDCA cycle
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /companies/{companyId}/dashboard:
+    get:
+      operationId: getDashboard
+      tags: [dashboard]
+      summary: Get dashboard data
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Dashboard data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardData"
+
+  /companies/{companyId}/report:
+    get:
+      operationId: getReport
+      tags: [reports]
+      summary: Generate strategic report
+      parameters:
+        - in: path
+          name: companyId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Strategic report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StrategicReport"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +1020,979 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    Company:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        sector:
+          type: string
+        size:
+          type: string
+        description:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        website:
+          type: ["string", "null"]
+        foundedYear:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - sector
+        - size
+        - createdAt
+        - updatedAt
+
+    CreateCompanyBody:
+      type: object
+      properties:
+        name:
+          type: string
+        sector:
+          type: string
+        size:
+          type: string
+        description:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        website:
+          type: ["string", "null"]
+        foundedYear:
+          type: ["integer", "null"]
+      required:
+        - name
+        - sector
+        - size
+
+    UpdateCompanyBody:
+      type: object
+      properties:
+        name:
+          type: string
+        sector:
+          type: string
+        size:
+          type: string
+        description:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        website:
+          type: ["string", "null"]
+        foundedYear:
+          type: ["integer", "null"]
+
+    MissionVisionValues:
+      type: object
+      properties:
+        id:
+          type: integer
+        companyId:
+          type: integer
+        mission:
+          type: ["string", "null"]
+        vision:
+          type: ["string", "null"]
+        values:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - companyId
+        - createdAt
+        - updatedAt
+
+    UpsertMissionVisionValuesBody:
+      type: object
+      properties:
+        mission:
+          type: ["string", "null"]
+        vision:
+          type: ["string", "null"]
+        values:
+          type: ["string", "null"]
+
+    SwotItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        companyId:
+          type: integer
+        type:
+          type: string
+          enum: [strength, weakness, opportunity, threat]
+        description:
+          type: string
+        impact:
+          type: string
+          enum: [high, medium, low]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - companyId
+        - type
+        - description
+        - impact
+        - createdAt
+
+    CreateSwotItemBody:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [strength, weakness, opportunity, threat]
+        description:
+          type: string
+        impact:
+          type: string
+          enum: [high, medium, low]
+      required:
+        - type
+        - description
+        - impact
+
+    UpdateSwotItemBody:
+      type: object
+      properties:
+        description:
+          type: string
+        impact:
+          type: string
+          enum: [high, medium, low]
+
+    Strategy:
+      type: object
+      properties:
+        id:
+          type: integer
+        companyId:
+          type: integer
+        type:
+          type: string
+          enum: [FO, FA, DO, DA]
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [proposed, approved, in_progress, done, cancelled]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - companyId
+        - type
+        - title
+        - description
+        - status
+        - createdAt
+
+    UpdateStrategyBody:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [proposed, approved, in_progress, done, cancelled]
+
+    Objective:
+      type: object
+      properties:
+        id:
+          type: integer
+        companyId:
+          type: integer
+        area:
+          type: string
+          enum: [marketing, operations, logistics, hr, finance]
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        priority:
+          type: string
+          enum: [high, medium, low]
+        status:
+          type: string
+          enum: [not_started, in_progress, completed, cancelled]
+        targetDate:
+          type: ["string", "null"]
+          format: date
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - companyId
+        - area
+        - title
+        - priority
+        - status
+        - createdAt
+        - updatedAt
+
+    CreateObjectiveBody:
+      type: object
+      properties:
+        area:
+          type: string
+          enum: [marketing, operations, logistics, hr, finance]
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        priority:
+          type: string
+          enum: [high, medium, low]
+        status:
+          type: string
+          enum: [not_started, in_progress, completed, cancelled]
+        targetDate:
+          type: ["string", "null"]
+          format: date
+      required:
+        - area
+        - title
+        - priority
+        - status
+
+    UpdateObjectiveBody:
+      type: object
+      properties:
+        area:
+          type: string
+          enum: [marketing, operations, logistics, hr, finance]
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        priority:
+          type: string
+          enum: [high, medium, low]
+        status:
+          type: string
+          enum: [not_started, in_progress, completed, cancelled]
+        targetDate:
+          type: ["string", "null"]
+          format: date
+
+    Kpi:
+      type: object
+      properties:
+        id:
+          type: integer
+        companyId:
+          type: integer
+        name:
+          type: string
+        area:
+          type: string
+          enum: [marketing, operations, logistics, hr, finance]
+        unit:
+          type: string
+        currentValue:
+          type: number
+        targetValue:
+          type: number
+        baselineValue:
+          type: ["number", "null"]
+        frequency:
+          type: string
+          enum: [daily, weekly, monthly, quarterly, yearly]
+        status:
+          type: string
+          enum: [on_track, at_risk, off_track, achieved]
+        description:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - companyId
+        - name
+        - area
+        - unit
+        - currentValue
+        - targetValue
+        - frequency
+        - status
+        - createdAt
+        - updatedAt
+
+    CreateKpiBody:
+      type: object
+      properties:
+        name:
+          type: string
+        area:
+          type: string
+          enum: [marketing, operations, logistics, hr, finance]
+        unit:
+          type: string
+        currentValue:
+          type: number
+        targetValue:
+          type: number
+        baselineValue:
+          type: ["number", "null"]
+        frequency:
+          type: string
+          enum: [daily, weekly, monthly, quarterly, yearly]
+        status:
+          type: string
+          enum: [on_track, at_risk, off_track, achieved]
+        description:
+          type: ["string", "null"]
+      required:
+        - name
+        - area
+        - unit
+        - currentValue
+        - targetValue
+        - frequency
+        - status
+
+    UpdateKpiBody:
+      type: object
+      properties:
+        name:
+          type: string
+        area:
+          type: string
+          enum: [marketing, operations, logistics, hr, finance]
+        unit:
+          type: string
+        currentValue:
+          type: number
+        targetValue:
+          type: number
+        baselineValue:
+          type: ["number", "null"]
+        frequency:
+          type: string
+          enum: [daily, weekly, monthly, quarterly, yearly]
+        status:
+          type: string
+          enum: [on_track, at_risk, off_track, achieved]
+        description:
+          type: ["string", "null"]
+
+    KpiLibraryItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        sector:
+          type: string
+        area:
+          type: string
+        unit:
+          type: string
+        description:
+          type: string
+        exampleTarget:
+          type: ["string", "null"]
+      required:
+        - id
+        - name
+        - sector
+        - area
+        - unit
+        - description
+
+    Okr:
+      type: object
+      properties:
+        id:
+          type: integer
+        companyId:
+          type: integer
+        objective:
+          type: string
+        quarter:
+          type: string
+        year:
+          type: integer
+        status:
+          type: string
+          enum: [not_started, in_progress, completed, cancelled]
+        progress:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - companyId
+        - objective
+        - quarter
+        - year
+        - status
+        - progress
+        - createdAt
+        - updatedAt
+
+    CreateOkrBody:
+      type: object
+      properties:
+        objective:
+          type: string
+        quarter:
+          type: string
+        year:
+          type: integer
+        status:
+          type: string
+          enum: [not_started, in_progress, completed, cancelled]
+      required:
+        - objective
+        - quarter
+        - year
+        - status
+
+    UpdateOkrBody:
+      type: object
+      properties:
+        objective:
+          type: string
+        quarter:
+          type: string
+        year:
+          type: integer
+        status:
+          type: string
+          enum: [not_started, in_progress, completed, cancelled]
+
+    KeyResult:
+      type: object
+      properties:
+        id:
+          type: integer
+        okrId:
+          type: integer
+        description:
+          type: string
+        currentValue:
+          type: number
+        targetValue:
+          type: number
+        unit:
+          type: string
+        progress:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - okrId
+        - description
+        - currentValue
+        - targetValue
+        - unit
+        - progress
+        - createdAt
+
+    CreateKeyResultBody:
+      type: object
+      properties:
+        description:
+          type: string
+        currentValue:
+          type: number
+        targetValue:
+          type: number
+        unit:
+          type: string
+      required:
+        - description
+        - currentValue
+        - targetValue
+        - unit
+
+    UpdateKeyResultBody:
+      type: object
+      properties:
+        description:
+          type: string
+        currentValue:
+          type: number
+        targetValue:
+          type: number
+        unit:
+          type: string
+
+    ActionPlan:
+      type: object
+      properties:
+        id:
+          type: integer
+        companyId:
+          type: integer
+        title:
+          type: string
+        what:
+          type: string
+        why:
+          type: string
+        who:
+          type: string
+        where:
+          type: string
+        when:
+          type: string
+        howMuch:
+          type: ["number", "null"]
+        howToDo:
+          type: string
+        status:
+          type: string
+          enum: [not_started, in_progress, completed, cancelled]
+        priority:
+          type: string
+          enum: [high, medium, low]
+        area:
+          type: string
+          enum: [marketing, operations, logistics, hr, finance]
+        dueDate:
+          type: ["string", "null"]
+          format: date
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - companyId
+        - title
+        - what
+        - why
+        - who
+        - where
+        - when
+        - howToDo
+        - status
+        - priority
+        - area
+        - createdAt
+        - updatedAt
+
+    CreateActionPlanBody:
+      type: object
+      properties:
+        title:
+          type: string
+        what:
+          type: string
+        why:
+          type: string
+        who:
+          type: string
+        where:
+          type: string
+        when:
+          type: string
+        howMuch:
+          type: ["number", "null"]
+        howToDo:
+          type: string
+        status:
+          type: string
+          enum: [not_started, in_progress, completed, cancelled]
+        priority:
+          type: string
+          enum: [high, medium, low]
+        area:
+          type: string
+          enum: [marketing, operations, logistics, hr, finance]
+        dueDate:
+          type: ["string", "null"]
+          format: date
+      required:
+        - title
+        - what
+        - why
+        - who
+        - where
+        - when
+        - howToDo
+        - status
+        - priority
+        - area
+
+    UpdateActionPlanBody:
+      type: object
+      properties:
+        title:
+          type: string
+        what:
+          type: string
+        why:
+          type: string
+        who:
+          type: string
+        where:
+          type: string
+        when:
+          type: string
+        howMuch:
+          type: ["number", "null"]
+        howToDo:
+          type: string
+        status:
+          type: string
+          enum: [not_started, in_progress, completed, cancelled]
+        priority:
+          type: string
+          enum: [high, medium, low]
+        area:
+          type: string
+          enum: [marketing, operations, logistics, hr, finance]
+        dueDate:
+          type: ["string", "null"]
+          format: date
+
+    PdcaCycle:
+      type: object
+      properties:
+        id:
+          type: integer
+        companyId:
+          type: integer
+        title:
+          type: string
+        plan:
+          type: string
+        do:
+          type: ["string", "null"]
+        check:
+          type: ["string", "null"]
+        act:
+          type: ["string", "null"]
+        currentPhase:
+          type: string
+          enum: [plan, do, check, act]
+        status:
+          type: string
+          enum: [active, completed, cancelled]
+        startDate:
+          type: ["string", "null"]
+          format: date
+        endDate:
+          type: ["string", "null"]
+          format: date
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - companyId
+        - title
+        - plan
+        - currentPhase
+        - status
+        - createdAt
+        - updatedAt
+
+    CreatePdcaBody:
+      type: object
+      properties:
+        title:
+          type: string
+        plan:
+          type: string
+        do:
+          type: ["string", "null"]
+        check:
+          type: ["string", "null"]
+        act:
+          type: ["string", "null"]
+        currentPhase:
+          type: string
+          enum: [plan, do, check, act]
+        status:
+          type: string
+          enum: [active, completed, cancelled]
+        startDate:
+          type: ["string", "null"]
+          format: date
+        endDate:
+          type: ["string", "null"]
+          format: date
+      required:
+        - title
+        - plan
+        - currentPhase
+        - status
+
+    UpdatePdcaBody:
+      type: object
+      properties:
+        title:
+          type: string
+        plan:
+          type: string
+        do:
+          type: ["string", "null"]
+        check:
+          type: ["string", "null"]
+        act:
+          type: ["string", "null"]
+        currentPhase:
+          type: string
+          enum: [plan, do, check, act]
+        status:
+          type: string
+          enum: [active, completed, cancelled]
+        startDate:
+          type: ["string", "null"]
+          format: date
+        endDate:
+          type: ["string", "null"]
+          format: date
+
+    DashboardData:
+      type: object
+      properties:
+        companyId:
+          type: integer
+        strategicScore:
+          type: number
+        planningProgress:
+          type: number
+        kpiStats:
+          $ref: "#/components/schemas/KpiStats"
+        okrStats:
+          $ref: "#/components/schemas/OkrStats"
+        actionPlanStats:
+          $ref: "#/components/schemas/ActionPlanStats"
+        alerts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Alert"
+        swotCount:
+          $ref: "#/components/schemas/SwotCount"
+        objectivesByArea:
+          type: array
+          items:
+            $ref: "#/components/schemas/AreaStat"
+      required:
+        - companyId
+        - strategicScore
+        - planningProgress
+        - kpiStats
+        - okrStats
+        - actionPlanStats
+        - alerts
+        - swotCount
+        - objectivesByArea
+
+    KpiStats:
+      type: object
+      properties:
+        total:
+          type: integer
+        onTrack:
+          type: integer
+        atRisk:
+          type: integer
+        offTrack:
+          type: integer
+        achieved:
+          type: integer
+      required:
+        - total
+        - onTrack
+        - atRisk
+        - offTrack
+        - achieved
+
+    OkrStats:
+      type: object
+      properties:
+        total:
+          type: integer
+        completed:
+          type: integer
+        inProgress:
+          type: integer
+        avgProgress:
+          type: number
+      required:
+        - total
+        - completed
+        - inProgress
+        - avgProgress
+
+    ActionPlanStats:
+      type: object
+      properties:
+        total:
+          type: integer
+        completed:
+          type: integer
+        inProgress:
+          type: integer
+        overdue:
+          type: integer
+      required:
+        - total
+        - completed
+        - inProgress
+        - overdue
+
+    Alert:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [kpi_off_track, action_plan_overdue, okr_delayed, pdca_stalled]
+        title:
+          type: string
+        description:
+          type: string
+        severity:
+          type: string
+          enum: [high, medium, low]
+        referenceId:
+          type: ["integer", "null"]
+      required:
+        - type
+        - title
+        - description
+        - severity
+
+    SwotCount:
+      type: object
+      properties:
+        strengths:
+          type: integer
+        weaknesses:
+          type: integer
+        opportunities:
+          type: integer
+        threats:
+          type: integer
+      required:
+        - strengths
+        - weaknesses
+        - opportunities
+        - threats
+
+    AreaStat:
+      type: object
+      properties:
+        area:
+          type: string
+        total:
+          type: integer
+        completed:
+          type: integer
+        inProgress:
+          type: integer
+      required:
+        - area
+        - total
+        - completed
+        - inProgress
+
+    StrategicReport:
+      type: object
+      properties:
+        companyId:
+          type: integer
+        companyName:
+          type: string
+        generatedAt:
+          type: string
+          format: date-time
+        executiveSummary:
+          type: string
+        missionVisionValues:
+          $ref: "#/components/schemas/MissionVisionValues"
+        swotSummary:
+          $ref: "#/components/schemas/SwotCount"
+        strategicScore:
+          type: number
+        planningProgress:
+          type: number
+        topStrategies:
+          type: array
+          items:
+            $ref: "#/components/schemas/Strategy"
+        kpiSummary:
+          $ref: "#/components/schemas/KpiStats"
+        okrSummary:
+          $ref: "#/components/schemas/OkrStats"
+        actionPlanSummary:
+          $ref: "#/components/schemas/ActionPlanStats"
+        recommendations:
+          type: array
+          items:
+            type: string
+      required:
+        - companyId
+        - companyName
+        - generatedAt
+        - executiveSummary
+        - strategicScore
+        - planningProgress
+        - kpiSummary
+        - okrSummary
+        - actionPlanSummary
+        - recommendations

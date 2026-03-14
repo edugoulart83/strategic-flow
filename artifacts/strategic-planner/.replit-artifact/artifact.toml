@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Strategic Planner"
+version = "1.0.0"
+id = "artifacts/strategic-planner"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 19833
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/strategic-planner run dev"
+
+[services.env]
+PORT = "19833"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/strategic-planner", "run", "build"]
+publicDir = "artifacts/strategic-planner/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

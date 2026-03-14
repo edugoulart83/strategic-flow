@@ -1,96 +1,86 @@
-# Workspace
+# Strategic Planner SaaS
 
-## Overview
+A full-stack SaaS Strategic Planner web application for small business strategic consulting in Portuguese.
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+## Architecture
 
-## Stack
+- **Frontend**: React + Vite (`artifacts/strategic-planner/`) at preview path `/`
+- **Backend**: Express 5 API server (`artifacts/api-server/`) at `/api`
+- **Database**: PostgreSQL with Drizzle ORM (`lib/db/`)
+- **API Contract**: OpenAPI 3.0 spec (`lib/api-spec/openapi.yaml`) + Orval codegen
+- **UI**: shadcn/ui + TailwindCSS v4 + Radix UI + Recharts + Framer Motion
 
-- **Monorepo tool**: pnpm workspaces
-- **Node.js version**: 24
-- **Package manager**: pnpm
-- **TypeScript version**: 5.9
-- **API framework**: Express 5
-- **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
-- **API codegen**: Orval (from OpenAPI spec)
-- **Build**: esbuild (CJS bundle)
+## Running the App
 
-## Structure
+- Frontend: workflow `artifacts/strategic-planner: web` on PORT env
+- API: workflow `artifacts/api-server: API Server` on port 3000
+- API routes are proxied via Vite's `/api` proxy
 
-```text
-artifacts-monorepo/
-├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
-├── lib/                    # Shared libraries
-│   ├── api-spec/           # OpenAPI spec + Orval codegen config
-│   ├── api-client-react/   # Generated React Query hooks
-│   ├── api-zod/            # Generated Zod schemas from OpenAPI
-│   └── db/                 # Drizzle ORM schema + DB connection
-├── scripts/                # Utility scripts (single workspace package)
-│   └── src/                # Individual .ts scripts, run via `pnpm --filter @workspace/scripts run <script>`
-├── pnpm-workspace.yaml     # pnpm workspace (artifacts/*, lib/*, lib/integrations/*, scripts)
-├── tsconfig.base.json      # Shared TS options (composite, bundler resolution, es2022)
-├── tsconfig.json           # Root TS project references
-└── package.json            # Root package with hoisted devDeps
-```
+## Database Schema (`lib/db/src/schema/index.ts`)
 
-## TypeScript & Composite Projects
+| Table | Description |
+|-------|-------------|
+| `companies` | Company registration |
+| `mission_vision_values` | MVV per company |
+| `swot_items` | SWOT (strengths, weaknesses, opportunities, threats) |
+| `strategies` | FO/FA/DO/DA strategies auto-generated from SWOT |
+| `objectives` | Strategic objectives by area |
+| `kpis` | KPI definitions with targets and progress |
+| `kpi_library` | Pre-seeded KPI templates by sector (~50 entries) |
+| `okrs` | OKRs with key results |
+| `key_results` | Individual key results linked to OKRs |
+| `action_plans` | 5W2H action plans |
+| `pdca_cycles` | PDCA (Plan/Do/Check/Act) cycles |
 
-Every package extends `tsconfig.base.json` which sets `composite: true`. The root `tsconfig.json` lists all packages as project references. This means:
+## Key Features
 
-- **Always typecheck from the root** — run `pnpm run typecheck` (which runs `tsc --build --emitDeclarationOnly`). This builds the full dependency graph so that cross-package imports resolve correctly. Running `tsc` inside a single package will fail if its dependencies haven't been built yet.
-- **`emitDeclarationOnly`** — we only emit `.d.ts` files during typecheck; actual JS bundling is handled by esbuild/tsx/vite...etc, not `tsc`.
-- **Project references** — when package A depends on package B, A's `tsconfig.json` must list B in its `references` array. `tsc --build` uses this to determine build order and skip up-to-date packages.
+1. **Company Management** — Register companies with sector, size, location
+2. **Mission, Visão e Valores** — Define organizational identity
+3. **Análise SWOT** — 2x2 matrix with Forças/Fraquezas/Oportunidades/Ameaças
+4. **Motor Estratégico** — Auto-generates FO/FA/DO/DA strategies by crossing SWOT items
+5. **Objetivos Estratégicos** — By area (Marketing, Operações, Logística, RH, Finanças)
+6. **KPIs** — With targets, progress tracking, and status (on_track/at_risk/off_track)
+7. **Biblioteca de KPIs** — 50+ pre-seeded templates across 7 sectors (varejo, serviços, indústria, tecnologia, agronegócio, saúde, construção) with "Importar" functionality
+8. **OKRs** — Objectives + Key Results with progress tracking
+9. **Planos de Ação** — 5W2H: What, Why, Who, Where, When, How, How Much
+10. **PDCA** — Plan/Do/Check/Act continuous improvement cycles
+11. **Dashboard Estratégico** — Score 0-100, radar chart by area, KPI health, alerts
+12. **Relatório Estratégico** — Auto-generated executive report with PDF/print
 
-## Root Scripts
+## API Routes (`artifacts/api-server/src/routes/index.ts`)
 
-- `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
-- `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
+- `GET/POST /api/companies`
+- `GET/PUT/DELETE /api/companies/:id`
+- `GET/PUT /api/companies/:id/mission-vision-values`
+- `GET/POST/PUT/DELETE /api/companies/:id/swot`
+- `GET/POST /api/companies/:id/strategies` + `POST /api/companies/:id/strategies/generate`
+- `GET/POST/PUT/DELETE /api/companies/:id/objectives`
+- `GET/POST/PUT/DELETE /api/companies/:id/kpis` + PATCH progress
+- `GET /api/kpi-library` + `POST /api/kpi-library/:id/import/:companyId`
+- `GET/POST/PUT/DELETE /api/companies/:id/okrs` + key results CRUD
+- `GET/POST/PUT/DELETE /api/companies/:id/action-plans`
+- `GET/POST/PUT/DELETE /api/companies/:id/pdca`
+- `GET /api/companies/:id/dashboard`
+- `GET /api/companies/:id/report`
 
-## Packages
+## Frontend Pages (`artifacts/strategic-planner/src/pages/`)
 
-### `artifacts/api-server` (`@workspace/api-server`)
+- `companies.tsx` — Company list with card grid
+- `company-dashboard.tsx` — Dashboard with score, radar chart, alerts
+- `mission-vision.tsx` — MVV form
+- `swot.tsx` — SWOT 2x2 matrix
+- `strategies.tsx` — Motor Estratégico with auto-generate
+- `objectives.tsx` — Objectives by area
+- `kpis.tsx` — KPI tracking with progress updates
+- `kpi-library.tsx` — KPI library browser with import
+- `okrs.tsx` — OKR management
+- `action-plans.tsx` — 5W2H action plans
+- `pdca.tsx` — PDCA cycles
+- `report.tsx` — Strategic report with print/PDF
 
-Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` for request and response validation and `@workspace/db` for persistence.
+## Styling
 
-- Entry: `src/index.ts` — reads `PORT`, starts Express
-- App setup: `src/app.ts` — mounts CORS, JSON/urlencoded parsing, routes at `/api`
-- Routes: `src/routes/index.ts` mounts sub-routers; `src/routes/health.ts` exposes `GET /health` (full path: `/api/health`)
-- Depends on: `@workspace/db`, `@workspace/api-zod`
-- `pnpm --filter @workspace/api-server run dev` — run the dev server
-- `pnpm --filter @workspace/api-server run build` — production esbuild bundle (`dist/index.cjs`)
-- Build bundles an allowlist of deps (express, cors, pg, drizzle-orm, zod, etc.) and externalizes the rest
-
-### `lib/db` (`@workspace/db`)
-
-Database layer using Drizzle ORM with PostgreSQL. Exports a Drizzle client instance and schema models.
-
-- `src/index.ts` — creates a `Pool` + Drizzle instance, exports schema
-- `src/schema/index.ts` — barrel re-export of all models
-- `src/schema/<modelname>.ts` — table definitions with `drizzle-zod` insert schemas (no models definitions exist right now)
-- `drizzle.config.ts` — Drizzle Kit config (requires `DATABASE_URL`, automatically provided by Replit)
-- Exports: `.` (pool, db, schema), `./schema` (schema only)
-
-Production migrations are handled by Replit when publishing. In development, we just use `pnpm --filter @workspace/db run push`, and we fallback to `pnpm --filter @workspace/db run push-force`.
-
-### `lib/api-spec` (`@workspace/api-spec`)
-
-Owns the OpenAPI 3.1 spec (`openapi.yaml`) and the Orval config (`orval.config.ts`). Running codegen produces output into two sibling packages:
-
-1. `lib/api-client-react/src/generated/` — React Query hooks + fetch client
-2. `lib/api-zod/src/generated/` — Zod schemas
-
-Run codegen: `pnpm --filter @workspace/api-spec run codegen`
-
-### `lib/api-zod` (`@workspace/api-zod`)
-
-Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used by `api-server` for response validation.
-
-### `lib/api-client-react` (`@workspace/api-client-react`)
-
-Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
-
-### `scripts` (`@workspace/scripts`)
-
-Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+- Navy sidebar (`--sidebar: 222 47% 14%`) with blue highlights (`--primary: 217 91% 60%`)
+- Light background (`--background: 220 20% 97%`)
+- Print styles hide sidebar for PDF reports
+- Dark mode supported
