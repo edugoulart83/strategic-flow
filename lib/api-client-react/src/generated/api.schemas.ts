@@ -484,6 +484,18 @@ export const OkrStatus = {
   cancelled: "cancelled",
 } as const;
 
+export interface KeyResultInOkr {
+  id: number;
+  okrId: number;
+  description: string;
+  currentValue: number;
+  targetValue: number;
+  unit: string;
+  progress: number;
+  confidenceLevel?: number | null;
+  createdAt: string;
+}
+
 export interface Okr {
   id: number;
   companyId: number;
@@ -492,8 +504,14 @@ export interface Okr {
   year: number;
   status: OkrStatus;
   progress: number;
+  owner?: string | null;
+  alignment?: string | null;
+  confidenceLevel?: number | null;
+  obstacles?: string | null;
+  retrospectiveNotes?: string | null;
   createdAt: string;
   updatedAt: string;
+  keyResults?: KeyResultInOkr[];
 }
 
 export type CreateOkrBodyStatus =
@@ -511,6 +529,11 @@ export interface CreateOkrBody {
   quarter: string;
   year: number;
   status: CreateOkrBodyStatus;
+  owner?: string | null;
+  alignment?: string | null;
+  confidenceLevel?: number | null;
+  obstacles?: string | null;
+  retrospectiveNotes?: string | null;
 }
 
 export type UpdateOkrBodyStatus =
@@ -528,6 +551,11 @@ export interface UpdateOkrBody {
   quarter?: string;
   year?: number;
   status?: UpdateOkrBodyStatus;
+  owner?: string | null;
+  alignment?: string | null;
+  confidenceLevel?: number | null;
+  obstacles?: string | null;
+  retrospectiveNotes?: string | null;
 }
 
 export interface KeyResult {
@@ -538,6 +566,7 @@ export interface KeyResult {
   targetValue: number;
   unit: string;
   progress: number;
+  confidenceLevel?: number | null;
   createdAt: string;
 }
 
@@ -546,6 +575,7 @@ export interface CreateKeyResultBody {
   currentValue: number;
   targetValue: number;
   unit: string;
+  confidenceLevel?: number | null;
 }
 
 export interface UpdateKeyResultBody {
@@ -553,6 +583,7 @@ export interface UpdateKeyResultBody {
   currentValue?: number;
   targetValue?: number;
   unit?: string;
+  confidenceLevel?: number | null;
 }
 
 export type ActionPlanStatus =

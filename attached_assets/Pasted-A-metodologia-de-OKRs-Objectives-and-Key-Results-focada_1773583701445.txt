@@ -1,0 +1,57 @@
+A metodologia de **OKRs (Objectives and Key Results)** é focada em alinhar esforços e medir o que realmente importa. Para que ela funcione, é preciso separar a fase de planejamento (estratégica) da fase de acompanhamento (tática).
+
+Aqui estão as etapas detalhadas para implementar esse ciclo:
+
+---
+
+## 1. Etapa de Construção (Planning)
+
+Esta fase ocorre geralmente antes do início do trimestre e serve para definir a direção.
+
+* **Definição do Objetivo (O):** Deve ser qualitativo, aspiracional e memorável. Responde à pergunta: *"Para onde queremos ir?"*
+* *Exemplo:* "Dominar o mercado regional de consultoria contábil."
+
+
+* **Definição dos Key Results (KRs):** São as métricas quantitativas que indicam se o objetivo foi atingido. Responde à pergunta: *"Como saberemos que chegamos lá?"*
+* *Dica:* Use de 2 a 5 KRs por Objetivo para manter o foco.
+
+
+* **Alinhamento (Top-down e Bottom-up):** Os OKRs não devem ser apenas impostos pela diretoria. Cerca de 60% dos objetivos devem vir das equipes, garantindo que quem executa também participe da estratégia.
+* **Check de Dependências:** Verifique se o seu KR depende de outra equipe para ser realizado e alinhe as prioridades entre os times.
+
+---
+
+## 2. Etapa de Acompanhamento (Execution)
+
+Um erro comum é "setar e esquecer". O acompanhamento garante que o plano sobreviva ao dia a dia.
+
+* **Check-ins Semanais:** Reuniões rápidas (15 a 30 min) para atualizar o status dos KRs.
+* **Status do KR:** Qual o valor atual da métrica?
+* **Nível de Confiança:** De 1 a 10, o quanto acreditamos que bateremos essa meta até o fim do ciclo?
+* **Obstáculos:** O que está travando o progresso?
+
+
+* **Gestão de Iniciativas:** Diferencie **KRs** (resultados) de **Tarefas** (esforços). Se o KR não está se movendo, é hora de mudar as iniciativas/tarefas.
+* **CFR (Conversas, Feedback e Reconhecimento):** Utilize este framework para manter a motivação e dar suporte à equipe durante o processo, focando no desenvolvimento humano.
+
+---
+
+## 3. Etapa de Fechamento (Review & Retrospective)
+
+Ao final do ciclo (geralmente trimestral), faz-se a análise do que foi aprendido.
+
+* **Notas (Scoring):** Avalie o desempenho final. No Google, uma nota entre **0.6 e 0.7** (60% a 70%) é considerada ideal; se você tirou 1.0 em tudo, as metas talvez tenham sido fáceis demais.
+* **Retrospectiva:** Analise o que funcionou e o que não funcionou no processo. Ocorreu subestimação de prazos? Os KRs eram realmente mensuráveis?
+* **Roll-over:** Decida se os objetivos não batidos serão descartados, pausados ou movidos para o próximo ciclo com ajustes.
+
+---
+
+### Resumo do Ciclo de Vida
+
+| Fase | Frequência | Foco Principal |
+| --- | --- | --- |
+| **Planejamento** | Trimestral | Ambição e Alinhamento |
+| **Check-in** | Semanal | Ritmo e Correção de Rota |
+| **Review** | Final do Ciclo | Resultados e Aprendizado |
+
+Gostaria que eu ajudasse a estruturar um exemplo prático de OKR para uma área específica, como a **Analiticca** ou para suas aulas de economia?

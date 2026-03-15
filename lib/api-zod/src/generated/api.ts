@@ -504,8 +504,24 @@ export const ListOkrsResponseItem = zod.object({
   year: zod.number(),
   status: zod.enum(["not_started", "in_progress", "completed", "cancelled"]),
   progress: zod.number(),
+  owner: zod.string().nullish(),
+  alignment: zod.string().nullish(),
+  confidenceLevel: zod.number().nullish(),
+  obstacles: zod.string().nullish(),
+  retrospectiveNotes: zod.string().nullish(),
   createdAt: zod.date(),
   updatedAt: zod.date(),
+  keyResults: zod.array(zod.object({
+    id: zod.number(),
+    okrId: zod.number(),
+    description: zod.string(),
+    currentValue: zod.number(),
+    targetValue: zod.number(),
+    unit: zod.string(),
+    progress: zod.number(),
+    confidenceLevel: zod.number().nullish(),
+    createdAt: zod.date(),
+  })).optional(),
 });
 export const ListOkrsResponse = zod.array(ListOkrsResponseItem);
 
@@ -521,6 +537,11 @@ export const CreateOkrBody = zod.object({
   quarter: zod.string(),
   year: zod.number(),
   status: zod.enum(["not_started", "in_progress", "completed", "cancelled"]),
+  owner: zod.string().nullish(),
+  alignment: zod.string().nullish(),
+  confidenceLevel: zod.number().nullish(),
+  obstacles: zod.string().nullish(),
+  retrospectiveNotes: zod.string().nullish(),
 });
 
 /**
@@ -535,9 +556,12 @@ export const UpdateOkrBody = zod.object({
   objective: zod.string().optional(),
   quarter: zod.string().optional(),
   year: zod.number().optional(),
-  status: zod
-    .enum(["not_started", "in_progress", "completed", "cancelled"])
-    .optional(),
+  status: zod.enum(["not_started", "in_progress", "completed", "cancelled"]).optional(),
+  owner: zod.string().nullish(),
+  alignment: zod.string().nullish(),
+  confidenceLevel: zod.number().nullish(),
+  obstacles: zod.string().nullish(),
+  retrospectiveNotes: zod.string().nullish(),
 });
 
 export const UpdateOkrResponse = zod.object({
@@ -548,6 +572,11 @@ export const UpdateOkrResponse = zod.object({
   year: zod.number(),
   status: zod.enum(["not_started", "in_progress", "completed", "cancelled"]),
   progress: zod.number(),
+  owner: zod.string().nullish(),
+  alignment: zod.string().nullish(),
+  confidenceLevel: zod.number().nullish(),
+  obstacles: zod.string().nullish(),
+  retrospectiveNotes: zod.string().nullish(),
   createdAt: zod.date(),
   updatedAt: zod.date(),
 });
@@ -576,6 +605,7 @@ export const ListKeyResultsResponseItem = zod.object({
   targetValue: zod.number(),
   unit: zod.string(),
   progress: zod.number(),
+  confidenceLevel: zod.number().nullish(),
   createdAt: zod.date(),
 });
 export const ListKeyResultsResponse = zod.array(ListKeyResultsResponseItem);
@@ -593,6 +623,7 @@ export const CreateKeyResultBody = zod.object({
   currentValue: zod.number(),
   targetValue: zod.number(),
   unit: zod.string(),
+  confidenceLevel: zod.number().nullish(),
 });
 
 /**
@@ -609,6 +640,7 @@ export const UpdateKeyResultBody = zod.object({
   currentValue: zod.number().optional(),
   targetValue: zod.number().optional(),
   unit: zod.string().optional(),
+  confidenceLevel: zod.number().nullish(),
 });
 
 export const UpdateKeyResultResponse = zod.object({
@@ -619,6 +651,7 @@ export const UpdateKeyResultResponse = zod.object({
   targetValue: zod.number(),
   unit: zod.string(),
   progress: zod.number(),
+  confidenceLevel: zod.number().nullish(),
   createdAt: zod.date(),
 });
 

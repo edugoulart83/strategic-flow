@@ -11,6 +11,11 @@ export const okrsTable = pgTable("okrs", {
   year: integer("year").notNull(),
   status: text("status").notNull().default("not_started"), // not_started, in_progress, completed, cancelled
   progress: real("progress").notNull().default(0),
+  owner: text("owner"),
+  alignment: text("alignment"), // top_down, bottom_up
+  confidenceLevel: integer("confidence_level"), // 1-10
+  obstacles: text("obstacles"),
+  retrospectiveNotes: text("retrospective_notes"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()),
 });
@@ -23,6 +28,7 @@ export const keyResultsTable = pgTable("key_results", {
   targetValue: real("target_value").notNull(),
   unit: text("unit").notNull(),
   progress: real("progress").notNull().default(0),
+  confidenceLevel: integer("confidence_level"), // 1-10
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
